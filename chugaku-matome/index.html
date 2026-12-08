@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>中学1〜3年生要点まとめ</title>
+  <style>
+    :root{--ink:#17233f;--muted:#61708c;--blue:#4868d8;--violet:#7954c8;--pink:#ed4f99;--paper:#fff;--line:#e5e9f4;--bg:#f5f7ff;--green:#27816c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif;line-height:1.75}
+    a{color:inherit}button,input{font:inherit}.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 54px}
+    header{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.mark{width:45px;height:45px;border-radius:15px;background:linear-gradient(145deg,#6685f3,#a36ee3);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 8px 18px #6d71d133}.brand h1{font-size:20px;line-height:1.2;margin:0}.brand small{color:var(--muted)}.top-note{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+    .hero{background:linear-gradient(115deg,#e9efff,#f7eafa);border:1px solid #e1e5fa;border-radius:24px;padding:25px 29px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h2{margin:0 0 5px;font-size:clamp(22px,4vw,31px);letter-spacing:.02em}.hero p{margin:0;color:#596785}.hero-icon{font-size:48px;filter:drop-shadow(0 5px 5px #6674b522)}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.seg{display:flex;background:#e9edf8;padding:5px;border-radius:14px;gap:4px}.seg button,.subject button{border:0;cursor:pointer}.seg button{padding:8px 17px;border-radius:10px;background:transparent;color:#52617f;font-weight:700}.seg button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 8px #35476c18}.subject{display:flex;flex-wrap:wrap;gap:8px}.subject button{border:1px solid var(--line);border-radius:999px;background:#fff;color:#5a6885;padding:7px 13px}.subject button.active{border-color:#aab9f3;background:#eef1ff;color:#3f5bc2;font-weight:700}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 25px #26385b08}.lesson{padding:23px 24px}.lesson-head{display:flex;justify-content:space-between;align-items:start;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;font-weight:800;color:var(--violet);letter-spacing:.08em}.lesson h3{margin:3px 0 0;font-size:22px}.count{font-size:12px;color:var(--muted);white-space:nowrap}.cards{display:grid;gap:0}.term{display:grid;grid-template-columns:155px 1fr;gap:17px;padding:16px 0;border-bottom:1px solid #edf0f6}.term:last-child{border-bottom:0}.term dt{font-weight:800;color:var(--pink);line-height:1.45}.term dd{margin:0;color:#26344f}.term strong{color:#17233f}.example{margin-top:7px;background:#f7f8fc;border-radius:10px;padding:8px 12px;color:#273650;font-family:Cambria,"Times New Roman",serif}.math{font-family:Cambria,"Times New Roman",serif;font-style:italic;font-size:1.04em}.tip{margin-top:16px;padding:12px 14px;border-radius:12px;background:#f2fbf8;color:#38695e;font-size:13px}
+    aside{display:grid;gap:14px}.side{padding:18px}.side h3{font-size:16px;margin:0 0 7px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}.resource{display:block;text-decoration:none;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:14px;font-weight:700;background:#fff}.resource:hover{border-color:#aab9f3;background:#f8f9ff}.resource span{display:block;font-size:11px;color:var(--muted);font-weight:400}.search{display:flex;gap:7px}.search input{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;outline-color:#8195ef}.search button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:8px 12px;cursor:pointer}.pin-form{display:flex;gap:7px}.pin-form input{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;outline-color:#8195ef}.pin-form button{border:0;border-radius:10px;background:var(--violet);color:#fff;padding:8px 12px;cursor:pointer}.pin-result{min-height:1.5em;margin:8px 0 0!important;font-weight:700}.fine{font-size:11px!important;line-height:1.55;margin-top:9px!important}.empty{padding:22px 0;color:var(--muted)}footer{text-align:center;color:#8290a8;font-size:12px;margin-top:25px}
+    @media(max-width:780px){.layout{grid-template-columns:1fr}.hero{padding:21px}.hero-icon{font-size:39px}.top-note{display:none}}
+    @media(max-width:500px){.wrap{padding:18px 13px 38px}.term{grid-template-columns:1fr;gap:4px;padding:13px 0}.lesson{padding:18px}.seg{width:100%;justify-content:space-between}.seg button{flex:1;padding:8px 7px}.hero{border-radius:18px}}
+    .service-panel{grid-column:1/-1;padding:18px}.service-panel h3{font-size:16px;margin:0 0 8px}.service-url-form{display:flex;gap:8px;margin:12px 0}.service-url-form input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline-color:#8195ef}.service-url-form button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:8px 14px;cursor:pointer}.service-frame{display:block;width:100%;height:min(75vh,760px);min-height:420px;border:1px solid var(--line);border-radius:12px;background:#fff}.service-fallback{font-size:13px;color:var(--muted);margin:10px 0 0}.service-fallback a{color:var(--blue)}
+    .button-link{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:9px 14px;font:inherit;cursor:pointer}.expand-button{margin:0 0 10px}.service-panel:fullscreen{width:100vw;height:100vh;overflow:auto;background:var(--bg);border-radius:0}.service-panel:fullscreen .expand-button{display:none}.service-panel:fullscreen .service-frame{height:100vh;min-height:0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="mark" aria-hidden="true">✎</div><div><h1>中学まなびノート</h1><small>大事なところを、短く・わかりやすく。</small></div></div>
+      <div class="top-note">自分のペースで復習しよう</div>
+    </header>
+    <section class="hero"><div><h2>中学の要点まとめ</h2><p>学年を選んで、授業のポイントをさっと確認。</p></div><div class="hero-icon" aria-hidden="true">📘</div></section>
+    <nav class="controls" aria-label="学年と教科">
+      <div class="seg" role="group" aria-label="学年">
+        <button data-grade="1" aria-pressed="true">中１</button><button data-grade="2" aria-pressed="false">中２</button><button data-grade="3" aria-pressed="false">中３</button>
+      </div>
+      <div class="subject" role="group" aria-label="教科"><button class="active" data-subject="math">数学</button><button data-subject="english">英語</button><button data-subject="science">理科</button><button data-subject="social">社会</button></div>
+    </nav>
+    <div class="layout">
+      <main class="panel lesson" id="lesson" aria-live="polite"></main>
+      <aside>
+        <section class="panel side">
+          <h3>学習用の検索</h3><p>調べたい言葉を入力すると、通常の検索結果が新しいタブで開きます。</p>
+          <form class="search" id="googleForm"><input id="query" type="search" placeholder="例：正負の数" aria-label="検索する言葉" required><button>検索</button></form>
+          <p class="fine">学校や端末の利用ルールに従って使ってください。検索や動画の閲覧が履歴に記録される場合があります。</p>
+        </section>
+        <section class="panel side"><h3>暗証番号の確認</h3><p>4桁の番号を入力してください。</p><form class="pin-form" id="pinForm"><input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="4桁の暗証番号" placeholder="4桁の番号" required><button type="submit">確認</button></form><p class="pin-result" id="pinResult" aria-live="polite"></p></section>
+        <section class="panel side"><h3>使い方</h3><p>学年・教科を選ぶと、代表的な用語や公式を確認できます。まずは例題を自分で解いてみよう。</p></section>
+      </aside>
+      <section class="panel service-panel" id="servicePanel" hidden><button class="button-link expand-button" id="expandShiaTube" type="button">拡大</button><iframe class="service-frame" id="youtubeFrame" title="しあTube" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></section>
+    </div>
+    <footer>中学まなびノート · 学習内容は教科書や授業の進度に合わせて確認してください</footer>
+  </div>
+  <script>
+    const lessons = {
+      1: { math:{title:'正負の数と文字式',items:[['正の数・負の数','0より大きい数を<strong>正の数</strong>、0より小さい数を<strong>負の数</strong>という。','数直線では、右にある数ほど大きい。'],['絶対値','数直線上で、ある数と0との間の距離をその数の<strong>絶対値</strong>という。','例：+4 と −4 の絶対値は、どちらも 4。'],['同類項','文字の部分が同じ項を<strong>同類項</strong>という。同類項は係数を計算してまとめられる。','例：3x + 2x = 5x'],['一次式','項が1つ、または文字の次数が1の式を一次式という。','<span class="math">2x + 3</span> は一次式。']],tip:'符号の計算は、数直線や具体的な温度の変化に置きかえると考えやすい。'},
+        english:{title:'be動詞と一般動詞',items:[['be動詞','「〜です」「〜にいます」を表す。主語に合わせて <strong>am / are / is</strong> を使う。','例：I am a student. / She is kind.'],['一般動詞','動作や状態を表す動詞。主語が he・she・it のとき、現在形では多くの場合 <strong>s</strong> をつける。','例：I like music. / He likes music.'],['疑問文','be動詞は主語の前に置く。一般動詞は文頭に <strong>Do / Does</strong> を置く。','例：Are you busy? / Does he play tennis?']],tip:'主語と動詞をセットで確認しよう。'},
+        science:{title:'植物のつくりとはたらき',items:[['光合成','植物が光を受け、水と二酸化炭素から養分をつくり、酸素を放出するはたらき。','光・二酸化炭素・水が関係する。'],['蒸散','植物の体から水蒸気が出ていく現象。主に葉の気孔で行われる。','蒸散は根からの吸水にも関係する。'],['葉脈','葉に見られるすじ。水や養分の通り道となる。','網状脈や平行脈がある。']],tip:'実験では、条件を一つだけ変えて結果を比べることが大切。'},
+        social:{title:'世界の地域と地図',items:[['緯度・経度','緯度は赤道を基準に南北の位置、経度は本初子午線を基準に東西の位置を示す。','緯度は北緯・南緯、経度は東経・西経で表す。'],['大陸と海洋','地球の陸地は六大陸、海洋は三大洋に分けられる。','地図帳で位置と名前を確かめよう。'],['縮尺','地図上の長さと実際の距離との比を縮尺という。','縮尺が小さい地図ほど、広い範囲を表す。']],tip:'地図を見るときは、方位・縮尺・凡例も合わせて確認しよう;'}},
+      2:{math:{title:'式の計算と連立方程式',items:[['単項式・多項式','数や文字の積だけでできた式を<strong>単項式</strong>、単項式の和として表される式を<strong>多項式</strong>という。','例：4x は単項式、x + 3 は多項式。'],['式の加法・減法','同類項を見つけ、係数どうしを計算する。','<span class="math">3x + 2 − x + 5 = 2x + 7</span>'],['連立方程式','2つの式を同時に成り立たせる文字の値を求める。代入法や加減法を使う。','解いた後は、両方の式に代入して確かめる。']],tip:'移項や符号の変化を書き落とさないようにしよう。'},english:{title:'過去形と比較',items:[['過去形','過去のことを表す。規則動詞は語尾に <strong>-ed</strong> をつけ、不規則動詞は形を覚える。','例：play → played / go → went'],['比較級','2つのものを比べる形。多くの短い形容詞は <strong>-er</strong> をつける。','例：taller than ～'],['最上級','3つ以上の中で最も〜を表す。多くの短い形容詞は <strong>the -est</strong> の形。','例：the tallest in the class']],tip:'不規則動詞は声に出して例文ごと覚えると定着しやすい。'},science:{title:'化学変化と電流',items:[['化学変化','物質が別の物質に変わる変化。原子の組み合わせが変わるが、原子そのものはなくならない。','化学反応式では原子の数を左右でそろえる。'],['酸化','物質が酸素と結びつく化学変化。','金属の酸化などがある。'],['電流・電圧','電流は電気の流れ、電圧は電流を流そうとするはたらき。','直列・並列回路で電流や電圧の関係を整理しよう。']],tip:'実験器具の使い方と安全上の注意を先に確認しよう。'},social:{title:'日本の地域と歴史',items:[['日本の地形','日本には山地が多く、川は短く傾きが急なものが多い。','地形図や雨温図と結びつけて理解しよう。'],['気候','気温や降水量には地域差があり、季節風や地形の影響を受ける。','雨温図は気温と降水量を一緒に見る。'],['歴史資料','資料の年代・作成者・目的を確かめ、本文と照らし合わせて読む。','資料から読み取れる事実と自分の考えを分ける。']],tip:'年号だけでなく、出来事の前後関係を整理しよう;'}},
+      3:{math:{title:'平方根と二次方程式',items:[['平方根','2乗すると a になる数を a の平方根という。正の数 a には正負2つの平方根がある。','例：9 の平方根は 3 と −3。'],['展開','分配法則を使って、かっこを外す。','<span class="math">(a+b)(c+d)=ac+ad+bc+bd</span>'],['因数分解','多項式をいくつかの式の積の形に表すこと。','<span class="math">x² + 5x + 6 = (x+2)(x+3)</span>'],['二次方程式','x² の項を含む方程式。因数分解や解の公式を使って解く。','解いた値を元の式に代入して確かめる。']],tip:'公式を使う前に、式を整理して二次方程式の形にしよう。'},english:{title:'現在完了と関係代名詞',items:[['現在完了','<strong>have / has + 過去分詞</strong>で、経験・継続・完了を表す。','例：I have visited Kyoto.'],['経験','「〜したことがある」を表す。疑問文では ever、否定文では never をよく使う。','例：Have you ever seen snow?'],['関係代名詞','名詞の後ろから説明を加える語。人には who、物には which などを使う。','例：the book which I bought']],tip:'現在完了は、過去形との使い分けにも注意しよう。'},science:{title:'運動とエネルギー',items:[['速さ','単位時間あたりに進む距離。','速さ = 距離 ÷ 時間'],['力と運動','物体にはたらく力の向きや大きさによって、運動のようすが変わる。','記録タイマーの点の間隔から速さの変化を調べる。'],['エネルギー','仕事をする能力。形を変えながら移り変わり、全体として保たれる。','位置エネルギーと運動エネルギーなどがある。']],tip:'グラフは軸の単位や目盛りを確認してから読み取ろう。'},social:{title:'現代社会と公民',items:[['日本国憲法','国の基本となるきまり。国民主権・基本的人権の尊重・平和主義を基本原理とする。','条文と具体例を結びつけて考えよう。'],['三権分立','立法・行政・司法の権力を分け、互いに抑制と均衡をはかるしくみ。','国会・内閣・裁判所の役割を整理する。'],['市場と価格','需要と供給の関係によって、価格が変化する。','身近な商品の価格変化を例に考えよう。']],tip:'ニュースや身近な出来事と結びつけて用語を理解しよう;'}}
+    };
+    lessons[1].math.items.push(['正負の数の四則計算','加法・減法では符号と絶対値を考え、乗法・除法では同符号なら正、異符号なら負になる。','例：(-3)×4 = -12'],['一次方程式','文字の値を求める方程式。等式の両辺に同じ計算をして、文字を片側に集める。','例：2x+3=11 → x=4']);
+    lessons[1].english.items.push(['can','「〜できる」という能力や可能を表す。後ろは動詞の原形にする。','例：She can swim.'],['名詞の複数形','多くの名詞は語尾に -s をつける。s, sh, ch, x などは -es をつけることが多い。','例：book → books / box → boxes']);
+    lessons[1].science.items.push(['根・茎・葉','根は水や養分を吸収し、茎は水などを運び、葉は光合成を行う。','植物のつくりと働きをセットで覚えよう。'],['花のつくり','おしべの花粉がめしべにつき、受粉すると種子ができる。','花弁・がく・おしべ・めしべを図で確認。']);
+    lessons[1].social.items.push(['方位・地図記号','地図では方位・縮尺・凡例を確認する。地図記号は施設や土地利用を表す。','地図帳で凡例と実際の場所を照らし合わせる。'],['気候と緯度','緯度や標高、海からの距離などで気温や降水量が変わる。','雨温図を見て地域の特徴を読み取る。']);
+    lessons[2].math.items.push(['一次関数','xが1増えるとyが一定の割合で変化する関係。式は y=ax+b の形で表せる。','グラフは直線になる。'],['平行線と角','平行線に交わる直線があると、同位角は等しく、錯角も等しくなる。','図に印をつけて角の関係を整理。']);
+    lessons[2].english.items.push(['不定詞','to + 動詞の原形で「〜すること」「〜するために」などを表す。','例：I want to read.'],['must・should','must は「〜しなければならない」、should は「〜したほうがよい」。','例：You should get some rest.']);
+    lessons[2].science.items.push(['化学反応式','化学変化の前後で原子の種類と数が等しくなるように式を整える。','係数をつけて左右の原子数をそろえる。'],['オームの法則','電圧・電流・抵抗の関係は 電圧 = 電流 × 抵抗。','V = I × R']);
+    lessons[2].social.items.push(['日本の工業','工業地域や工業地帯は、交通・資源・市場との関係で発達してきた。','地図や統計から地域ごとの特色を比べる。'],['鎌倉幕府','武士による政権が成立し、将軍と御家人の主従関係を基盤とした。','御恩と奉公の関係を整理しよう。']);
+    lessons[3].math.items.push(['二次関数','y=ax² の形で表され、グラフは放物線になる。','xの値を表にして、グラフの形を確かめる。'],['三平方の定理','直角三角形の斜辺を c、他の辺を a・b とすると a²+b²=c²。','例：3²+4²=5²']);
+    lessons[3].english.items.push(['受け身','be動詞 + 過去分詞で「〜される」を表す。','例：This book was written by her.'],['間接疑問文','疑問詞の後ろを主語 + 動詞の語順にする。','例：Do you know where he lives?']);
+    lessons[3].science.items.push(['遺伝','親の形質が子に伝わることを遺伝という。遺伝には遺伝子が関係する。','親子の形質を比べて共通点を探す。'],['中和','酸とアルカリがたがいの性質を打ち消し合う反応。塩と水ができる。','酸 + アルカリ → 塩 + 水']);
+    lessons[3].social.items.push(['選挙と政党','選挙は代表者を選ぶしくみ。政党は政治についての考えをまとめ、政策を示す。','公約と政策の違いも確認しよう。'],['税と財政','国や自治体は税などの収入を公共サービスや社会保障などに使う。','予算の収入と支出を見比べる。']);
+    lessons[1].math.items.push(
+      ['分数の加法・減法','分母が異なる分数は通分してから、分子どうしを計算する。','例：1/2 + 1/3 = 5/6'],
+      ['分数の乗法・除法','乗法は分子どうし・分母どうしをかける。除法は逆数をかける。','例：2/3 ÷ 4/5 = 5/6'],
+      ['小数と分数','小数は位取りを使って分数に直せる。','例：0.25 = 25/100 = 1/4'],
+      ['文字式への代入','文字を指定された数に置き換えて式の値を求める。','a=3 のとき 2a+1 = 7'],
+      ['式の簡単化','同類項をまとめ、数の項と文字の項を整理する。','例：4x−x+2 = 3x+2'],
+      ['分配法則','かっこの前の数を、かっこの中の各項にかける。','例：3(x+2)=3x+6'],
+      ['等式の性質','等式の両辺に同じ数を足す・引く・かける・割ると、等式は保たれる。','方程式を解く根拠になる。'],
+      ['一次方程式の解き方','文字の項を片側、数の項を反対側に集めて解く。','2x+5=13 なら x=4'],
+      ['比例','yがxに比例するとき、y=ax と表せる。','aは比例定数。'],
+      ['比例定数','比例 y=ax で、xに対するyの割合 y/x は一定である。','x=2、y=6なら a=3'],
+      ['比例のグラフ','比例のグラフは原点を通る直線になる。','比例定数の符号で傾きの向きが変わる。'],
+      ['反比例','yがxに反比例するとき、y=a/x と表せる。','xとyの積は一定。'],
+      ['反比例のグラフ','反比例のグラフは、原点を通らない2つの曲線になる。','aの符号で曲線の位置が変わる。'],
+      ['直線・半直線・線分','直線は両方向に延び、半直線は一方に延び、線分は両端が決まっている。','図で端点の有無を見分ける。'],
+      ['垂直と平行','交わってできる角が直角なら垂直、どこまでも交わらない2直線は平行。','記号 ⊥ と ∥ を使う。'],
+      ['角の関係','対頂角は等しく、一直線上の隣り合う角の和は180°。','平行線では同位角・錯角も等しい。'],
+      ['基本の作図','コンパスと定規で垂直二等分線や角の二等分線などを作図する。','コンパスの幅を変えずに円弧を描く。'],
+      ['立体の分類','角柱・円柱は底面が2つ、角錐・円錐は底面が1つある。','面・辺・頂点の数も整理する。'],
+      ['角柱・円柱の体積','体積は底面積に高さをかけて求める。','角柱・円柱の体積 = 底面積 × 高さ'],
+      ['データの代表値','平均値・中央値・最頻値は、データの特徴を表す代表値である。','範囲は最大値−最小値。']
+    );
+    lessons[1].english.items.push(
+      ['主語になる代名詞','人やものを主語にするとき、I・you・he・she・it・we・theyを使う。','He is my friend.'],
+      ['目的語になる代名詞','動詞や前置詞の後ろでは me・him・her・us・them などを使う。','I know her.'],
+      ['所有を表す語','my・your・his・her・our・their は名詞の前に置いて持ち主を表す。','This is my bag.'],
+      ['a・an・the','初めて話題にする単数の名詞には a/an、特定できる名詞には the を使う。','an apple / the sun'],
+      ['this・that','this は近くの1つ、that は離れた1つを指す。複数形は these・those。','These are my books.'],
+      ['be動詞の否定文','be動詞の後ろに not を置いて否定文を作る。','She is not busy.'],
+      ['一般動詞の否定文','現在形では do not / does not を動詞の前に置く。','He does not play tennis.'],
+      ['疑問詞','what・who・when・where・why・how で内容をたずねる。','Where do you live?'],
+      ['現在進行形','be動詞 + 動詞のing形で、今している動作を表す。','They are studying now.'],
+      ['命令文','動詞の原形から始めると、指示や依頼を表す。','Open your book, please.'],
+      ['There is / There are','場所に何かがあることを表す。後ろの名詞が単数か複数かで使い分ける。','There are two chairs.'],
+      ['場所を表す前置詞','in・on・under・next to などで、物の位置を表す。','The cat is under the table.'],
+      ['時を表す前置詞','at・on・in は時刻・曜日や日付・月や年などと使い分ける。','at seven / on Monday / in May'],
+      ['and・but・or','and は追加、but は対比、or は選択を表す。','I like tea and coffee.'],
+      ['How many','数えられる名詞の数をたずねる表現。','How many books do you have?'],
+      ['How much','値段や数えられない量をたずねる表現。','How much water do you need?'],
+      ['頻度を表す副詞','always・usually・often・sometimes などで、どのくらい行うかを表す。','I often read after school.'],
+      ['Let’s','Let’s + 動詞の原形で「一緒に〜しよう」と誘う。','Let’s play soccer.'],
+      ['数えられる名詞・数えられない名詞','数えられる名詞は複数形にでき、数えられない名詞は量で表す。','three apples / some water'],
+      ['短い応答','疑問文には、主語と助動詞・be動詞を使って短く答えられる。','Do you swim? — Yes, I do.']
+    );
+    lessons[1].science.items.push(
+      ['細胞','生物の体をつくる基本単位を細胞という。','顕微鏡で細胞の形や並びを観察する。'],
+      ['植物細胞と動物細胞','植物細胞には細胞壁や葉緑体が見られるが、動物細胞にはない。','細胞の図で共通点と違いを比べる。'],
+      ['気孔','葉の表面にある小さな穴で、気体の出入りや蒸散に関係する。','気孔は主に葉の裏側に多い。'],
+      ['根と茎のはたらき','根は水や無機養分を吸収し、茎は水や養分を運ぶ。','根毛は吸収する面積を広げる。'],
+      ['種子の発芽','発芽には水・空気・適当な温度が必要である。','発芽に光が必要かは植物によって異なる。'],
+      ['単子葉類・双子葉類','子葉が1枚の植物を単子葉類、2枚の植物を双子葉類という。','葉脈や根のつくりにも違いがある。'],
+      ['脊椎動物・無脊椎動物','背骨をもつ動物を脊椎動物、もたない動物を無脊椎動物という。','脊椎動物は魚類・両生類・爬虫類・鳥類・哺乳類に分ける。'],
+      ['動物の分類','体表や呼吸、子の生まれ方などの特徴で動物を分類する。','複数の特徴を使って仲間分けする。'],
+      ['消化と吸収','食物は消化管で細かく分解され、養分が小腸などから吸収される。','消化器官の順序を図で確認する。'],
+      ['物質の状態','物質には固体・液体・気体の状態がある。','粒子の並び方や動きで違いを説明する。'],
+      ['状態変化','融解・凝固・蒸発・凝縮などで状態が変わる。','水は氷・水・水蒸気に変化する。'],
+      ['融点と沸点','純粋な物質は、決まった温度で融解・沸騰する。','物質を見分ける手がかりになる。'],
+      ['状態変化と質量','状態が変わっても、密閉容器内の物質全体の質量は変わらない。','水が氷になっても質量は同じ。'],
+      ['金属の性質','金属には電気や熱を通しやすい、光沢がある、たたくと広がる性質がある。','金属と非金属を性質で比べる。'],
+      ['力のはたらき','力は物体の形や運動の状態を変えることがある。','押す・引く・支える力を例に考える。'],
+      ['質量と重さ','質量は物体そのものの量、重さは物体にはたらく重力の大きさ。','月面では質量は同じでも重さは小さくなる。'],
+      ['光の反射','光が物体の表面ではね返る現象を反射という。','入射角と反射角は等しい。'],
+      ['光の屈折','光が異なる物質の境界で進む向きを変える現象を屈折という。','水中の物体が実際より浅く見える。'],
+      ['音の伝わり方','音は物体の振動が周囲に伝わることで聞こえる。','音の高さは振動数、大小は振幅と関係する。'],
+      ['火山と火成岩','火山活動でできた岩石を火成岩といい、冷え方で組織が異なる。','火山岩と深成岩を結晶の大きさで比べる。']
+    );
+    lessons[1].social.items.push(
+      ['地図投影法','球面の地球を平面に表す方法には、それぞれ形や面積のゆがみがある。','目的に合う地図を選ぶ。'],
+      ['時差','経度15度の差は、時刻でおよそ1時間の差にあたる。','東へ行くほど時刻は進む。'],
+      ['気候を決める要因','緯度・標高・海流・季節風などが地域の気候に影響する。','雨温図と地図を合わせて考える。'],
+      ['世界の気候帯','気温や降水量などの特徴から、世界の気候をいくつかの帯に分ける。','熱帯・乾燥帯・温帯・冷帯・寒帯など。'],
+      ['人口分布','人口は気候・地形・産業・交通などの影響を受けて分布する。','人口密度 = 人口 ÷ 面積'],
+      ['都市化','人口や産業が都市に集まると、住宅・交通・環境などの課題が生じる。','都市と農村のつながりも見る。'],
+      ['農業の地域差','気候や地形に合わせて、栽培する作物や農業の方法が異なる。','地中海沿岸では果樹栽培が見られる。'],
+      ['工業の立地','工場は原料・労働力・市場・交通などの条件を考えて立地する。','臨海部では輸送の利便性が高い。'],
+      ['貿易と交通','国や地域は、資源や製品を輸出入して結びついている。','輸送手段と貿易品目を地図で確認。'],
+      ['世界の環境課題','気候変動や森林減少など、国境を越えて協力が必要な課題がある。','原因と対策を分けて整理する。'],
+      ['アジア州の特色','アジア州は広く、気候・人口・産業の地域差が大きい。','東アジア・東南アジア・南アジアなどを比べる。'],
+      ['ヨーロッパ州の特色','国どうしの結びつきが強く、EUなどの地域統合が進んできた。','国境を越えた人や物の移動に注目。'],
+      ['アフリカ州の特色','多様な自然環境と文化があり、資源や農業をめぐる課題も見られる。','地域ごとの差を一括りにしない。'],
+      ['北アメリカ州の特色','農業・工業・情報産業が発達し、広い市場と交通網をもつ。','地域ごとの農業や産業を比べる。'],
+      ['南アメリカ州の特色','熱帯林・高原・草原などの自然環境と、農牧業・資源開発が関係する。','自然環境と土地利用を結びつける。'],
+      ['オセアニア州の特色','オーストラリアや太平洋の島々からなり、自然や産業に地域差がある。','輸出品や先住民文化にも注目。'],
+      ['メソポタミア文明','ティグリス川・ユーフラテス川流域で都市や文字が発達した。','川の近くで農耕が発達した理由を考える。'],
+      ['古代エジプト文明','ナイル川流域で農耕が発達し、王を中心とする国家が築かれた。','洪水と農業の関係を確認する。'],
+      ['古代インド・中国','インダス川流域や黄河・長江流域で古代文明が栄えた。','地形と文明の成立を結びつける。'],
+      ['ギリシャ・ローマ','古代ギリシャでは都市国家、ローマでは広域の帝国が発達した。','政治や法の考え方の影響を調べる。']
+    );
+    lessons[2].math.items.push(
+      ['単項式の係数と次数','単項式で文字にかかっている数を係数、文字の指数の和を次数という。','−3x²y の係数は −3、次数は3。'],
+      ['多項式の同類項','文字の部分が同じ項をまとめて、多項式を簡単にする。','2a+3b−a+b = a+4b'],
+      ['単項式の乗法','係数どうしをかけ、同じ文字の累乗は指数を足す。','2a×3a² = 6a³'],
+      ['単項式の除法','係数を割り、同じ文字の累乗は指数を引く。','12x³ ÷ 3x = 4x²'],
+      ['多項式と単項式の乗法','分配法則で単項式を各項にかける。','2x(x+3)=2x²+6x'],
+      ['多項式と単項式の除法','多項式の各項を単項式で割る。','(6x²+9x)÷3x=2x+3'],
+      ['連立方程式の代入法','一方の式をx=…またはy=…の形にし、もう一方へ代入する。','代入後は一文字の方程式を解く。'],
+      ['連立方程式の加減法','同じ文字の係数をそろえ、式を足すか引いて一方の文字を消す。','係数が反対符号なら式を足す。'],
+      ['連立方程式の解の確認','求めたxとyを、もとの2つの式の両方に代入する。','両方の等式が成り立つか確かめる。'],
+      ['一次関数の変化の割合','xの増加量に対するyの増加量の割合は一定で、傾きaに等しい。','a = yの増加量 ÷ xの増加量'],
+      ['一次関数の切片','y=ax+b のbは、グラフがy軸と交わる点のy座標を表す。','x=0を代入すると y=b。'],
+      ['一次関数のグラフ','傾きと切片を使うか、2点を求めて直線を引く。','2点があれば直線を決められる。'],
+      ['グラフと連立方程式','2直線の交点の座標は、対応する連立方程式の解になる。','交点をグラフから読み取って確認。'],
+      ['三角形の合同条件','3組の辺、2組の辺とその間の角、1組の辺とその両端の角がそれぞれ等しいと合同。','条件を図に印で示す。'],
+      ['証明の書き方','仮定から結論まで、根拠となる定理や条件を順に示す。','「分かっていること」と「示すこと」を分ける。'],
+      ['平行四辺形の性質','向かい合う辺と角はそれぞれ等しく、対角線は互いの中点で交わる。','図に等しい辺・角を記入する。'],
+      ['平行四辺形になる条件','向かい合う辺がそれぞれ等しいなど、条件を使って平行四辺形と判断する。','四角形の性質を逆向きに使う。'],
+      ['多角形の内角の和','n角形の内角の和は (n−2)×180°。','五角形は (5−2)×180°=540°。'],
+      ['確率','同様に確からしい場合、確率は「起こる場合の数÷全ての場合の数」。','確率は0以上1以下。'],
+      ['相対度数','各階級の度数を全体の度数で割った割合。','相対度数を合計すると1になる。']
+    );
+    lessons[2].english.items.push(
+      ['規則動詞の過去形','多くの動詞は語尾に -ed をつける。語尾の形によってつづりが変わることがある。','study → studied'],
+      ['不規則動詞の過去形','過去形が -ed の形にならない動詞は、原形と組にして覚える。','see → saw / buy → bought'],
+      ['過去の否定文','一般動詞の過去の否定は did not + 動詞の原形。','They did not visit the museum.'],
+      ['過去の疑問文','過去の出来事をたずねるときは Did + 主語 + 動詞の原形。','Did you watch the game?'],
+      ['比較級のつづり','短い形容詞は -er をつける。語尾がeなら -r、子音+yなら -ier。','large → larger / easy → easier'],
+      ['長い形容詞の比較','長い形容詞では more を前に置いて比較級を作ることが多い。','more interesting than ...'],
+      ['as ... as','2つのものが同じ程度であることを表す。','This bag is as light as that one.'],
+      ['最上級のつづり','短い形容詞は -est をつけ、長い形容詞では most を前に置くことが多い。','the tallest / the most useful'],
+      ['one of the 最上級','「最も〜なものの1つ」を表し、後ろの名詞は複数形にする。','one of the best books'],
+      ['不定詞の名詞的用法','to + 動詞の原形が、文の中で「〜すること」を表す。','To read is fun.'],
+      ['不定詞の形容詞的用法','不定詞が名詞の後ろから、その名詞を説明する。','I have a lot of work to do.'],
+      ['不定詞の副詞的用法','不定詞が目的や理由などを表す。','I went to the library to study.'],
+      ['動名詞','動詞に -ing をつけて名詞のように使い、「〜すること」を表す。','I enjoy listening to music.'],
+      ['There is / are の疑問文','be動詞を文頭に置いて、あるかどうかをたずねる。','Is there a bank near here?'],
+      ['will','will + 動詞の原形で、未来のことやその場で決めたことを表す。','I will call you later.'],
+      ['be going to','be going to + 動詞の原形で、予定や起こりそうなことを表す。','We are going to visit Nara.'],
+      ['have to','have to + 動詞の原形で、必要や義務を表す。','I have to finish my homework.'],
+      ['whenの接続詞','when節で時を表す。未来のことでもwhen節内は現在形を使う。','Call me when you arrive.'],
+      ['ifの接続詞','if節で条件を表す。未来のことでもif節内は現在形を使う。','If it rains, we will stay home.'],
+      ['give・show + 人 + 物','動詞の後ろに人、続けて物を置いて「人に物を与える・見せる」と表す。','She gave me a card.']
+    );
+    lessons[2].science.items.push(
+      ['物質の分解','1種類の物質が2種類以上の別の物質に分かれる化学変化。','加熱や電気分解で起こることがある。'],
+      ['熱分解','物質を加熱して分解する化学変化。','炭酸水素ナトリウムの加熱を例に整理。'],
+      ['化学反応式の係数','反応の前後で原子の種類と数が一致するよう、化学式の前に係数をつける。','係数は最も簡単な整数比にする。'],
+      ['質量保存の法則','化学変化の前後で、反応に関わる物質全体の質量は等しい。','気体が出る反応は密閉して測る。'],
+      ['酸化','物質が酸素と結びつく化学変化。','鉄や銅が酸化すると別の物質になる。'],
+      ['還元','酸化物から酸素が取り除かれる化学変化。','酸化と還元は同時に起こる。'],
+      ['温度変化と粒子','加熱すると粒子の運動が活発になり、温度が上がる。','状態変化中は温度が一定になる区間がある。'],
+      ['電流の単位','電流の大きさはアンペア(A)で表す。','電流計は回路に直列につなぐ。'],
+      ['電圧の単位','電圧は電流を流そうとするはたらきで、ボルト(V)で表す。','電圧計は測る部分に並列につなぐ。'],
+      ['抵抗の単位','電流の流れにくさを電気抵抗といい、オーム(Ω)で表す。','抵抗が大きいほど同じ電圧で電流は小さい。'],
+      ['直列回路','電流の通り道が1本の回路。各部分に流れる電流は等しい。','電圧は各部分に分かれる。'],
+      ['並列回路','電流の通り道が枝分かれする回路。枝分かれした部分の電圧は等しい。','回路全体の電流は枝の電流の和。'],
+      ['電力','電気器具が1秒あたりに使う電気エネルギーを電力という。','電力(W)=電圧(V)×電流(A)'],
+      ['電力量','電力と使用時間から、使った電気エネルギーを求める。','電力量 = 電力 × 時間'],
+      ['磁界','磁石の力がはたらく空間を磁界といい、磁力線で表す。','磁力線の向きはN極からS極。'],
+      ['電流がつくる磁界','電流の周囲には磁界ができ、電流の向きで磁界の向きが変わる。','コイルにすると磁界が強くなる。'],
+      ['気圧','空気の重さによる圧力を気圧という。','気圧の単位はhPa。'],
+      ['雲のでき方','空気が上昇して冷え、水蒸気が水滴や氷の粒になると雲ができる。','上昇気流と気温の低下に注目。'],
+      ['前線','性質の異なる空気の境目を前線という。','温暖前線・寒冷前線などがある。'],
+      ['天気図','等圧線や前線、気圧配置から風や天気の変化を読み取る。','等圧線の間隔が狭いほど風が強まりやすい。']
+    );
+    lessons[2].social.items.push(
+      ['日本の地方区分','日本は地形・気候・産業などの特徴から複数の地方に分けて学ぶ。','地方区分と都道府県を地図で確認。'],
+      ['北海道地方','冷涼な気候を生かした大規模農業や酪農が行われる。','土地利用と気候を結びつける。'],
+      ['東北地方','稲作が盛んな地域が多く、冷害への対策も行われてきた。','やませなどの気候と農業を整理。'],
+      ['関東地方','人口や産業が集中し、交通網や都市圏が発達している。','都心と郊外の役割を比べる。'],
+      ['中部地方','日本アルプスなどの山地を境に、地域ごとに気候や産業が異なる。','日本海側・中央高地・太平洋側を比較。'],
+      ['近畿地方','古くから政治・文化の中心となった地域と、工業都市が発達した地域がある。','歴史的都市と阪神工業地帯を確認。'],
+      ['中国・四国地方','瀬戸内の温暖で少雨な気候や、山地・島しょ部の地形が暮らしに関係する。','交通網や水資源の工夫に注目。'],
+      ['九州地方','火山地形や温暖な気候を生かした農業が見られ、工業も発達している。','自然災害と産業の両面から見る。'],
+      ['人口の変化','少子高齢化や人口移動は、地域の学校・医療・交通に影響する。','人口ピラミッドを読み取る。'],
+      ['農業地域の特色','気候や市場への近さに応じて、近郊農業や促成栽培などが行われる。','出荷時期と産地の関係を考える。'],
+      ['工業地域','原料・労働力・港・市場などの条件が工業地域の発達に関係する。','工業出荷額や立地を地図で比べる。'],
+      ['交通と物流','道路・鉄道・港・空港が人や物の移動を支える。','輸送手段ごとの特徴を整理。'],
+      ['自然災害と防災','地震・津波・豪雨などの災害に備え、地域の地形に応じた対策を行う。','ハザードマップの凡例を確認。'],
+      ['鎌倉幕府','源頼朝が武士の政権を開き、御家人との主従関係を築いた。','御恩と奉公の関係。'],
+      ['御家人と守護・地頭','御家人は将軍に仕え、守護や地頭は各地の軍事・土地管理を担った。','幕府の地方支配のしくみを整理。'],
+      ['室町幕府','足利氏が京都に幕府を開き、守護大名の力が強まった。','南北朝の動きも年表で確認。'],
+      ['戦国時代','各地の大名が領国を支配し、統一を目指して争った。','分国法や城下町の役割。'],
+      ['江戸幕府','徳川家康が幕府を開き、大名を統制するしくみを整えた。','幕藩体制を図にまとめる。'],
+      ['江戸時代の対外関係','幕府は貿易や海外との交流を管理し、長崎など限られた窓口を設けた。','完全に交流がなかったわけではない。'],
+      ['明治維新','新政府は中央集権化や身分制度の改正などを進め、近代国家をつくろうとした。','改革を政治・社会・産業に分ける。']
+    );
+    lessons[3].math.items.push(
+      ['平方根の簡単化','平方数の因数を見つけ、根号の外に出して整理する。','√12 = 2√3'],
+      ['平方根の加法・減法','根号の中が同じ項どうしだけをまとめる。','2√5+3√5=5√5'],
+      ['平方根の乗法','正の数について √a×√b = √(ab) を使って計算する。','√2×√8=4'],
+      ['分母の有理化','分母に根号がある分数は、分母を有理数に直して表せる。','1/√3 = √3/3'],
+      ['平方の公式','和や差の2乗を、公式を使って展開できる。','(a+b)²=a²+2ab+b²'],
+      ['和と差の積','和と差の積は、2乗の差になる。','(a+b)(a−b)=a²−b²'],
+      ['共通因数でくくる','各項に共通する因数を見つけて、積の形にする。','6x²+9x=3x(2x+3)'],
+      ['公式を使う因数分解','展開の公式を逆に使い、積の形に直す。','x²−9=(x+3)(x−3)'],
+      ['二次方程式の解の公式','ax²+bx+c=0 の解を、係数を使った公式で求められる。','符号と分母の2aに注意。'],
+      ['二次方程式の解の確認','求めた解をもとの方程式に代入し、等式が成り立つか確かめる。','代入して左辺が0になるか見る。'],
+      ['二次関数のグラフ','y=ax² のグラフは、頂点が原点の放物線になる。','aの符号で開く向きが変わる。'],
+      ['放物線の対称性','y=ax² のグラフはy軸を対称の軸とする。','xと−xでyの値は等しい。'],
+      ['二次関数の変化の割合','二次関数では、xの範囲によって変化の割合が変わる。','表の値を使って区間ごとに計算。'],
+      ['三平方の定理の逆','三辺の長さで a²+b²=c² が成り立てば、その三角形は直角三角形。','最も長い辺をcとして調べる。'],
+      ['相似な図形','対応する角がそれぞれ等しく、対応する辺の比が一定の図形を相似という。','対応する頂点の順をそろえる。'],
+      ['三角形の相似条件','2組の角がそれぞれ等しいなどの条件で、三角形の相似を判断する。','図に対応する角を印で示す。'],
+      ['相似比と辺の長さ','相似な図形では、対応する辺の長さの比が一定になる。','相似比が2:3なら対応辺も2:3。'],
+      ['相似比と面積比','相似な図形の面積比は、相似比の2乗になる。','相似比2:3なら面積比4:9。'],
+      ['相似比と体積比','相似な立体の体積比は、相似比の3乗になる。','相似比2:3なら体積比8:27。'],
+      ['標本調査の方法','一部を調べて全体を推測するには、偏りの少ない標本を選ぶ。','無作為に選ぶ方法を考える。']
+    );
+    lessons[3].english.items.push(
+      ['現在完了・経験','have/has + 過去分詞で、過去から現在までの経験を表す。','I have seen that movie.'],
+      ['現在完了・完了','現在完了は、すでに終わったことや結果を表すことがある。','She has just finished her work.'],
+      ['現在完了・継続','過去に始まり現在まで続く状態や動作を表す。','We have lived here for two years.'],
+      ['for と since','for は期間、since は始まった時点を表す。','for a week / since Monday'],
+      ['受け身の現在形','am/is/are + 過去分詞で、現在「〜される」を表す。','English is spoken here.'],
+      ['受け身の過去形','was/were + 過去分詞で、過去「〜された」を表す。','The window was opened.'],
+      ['受け身の by','動作をした人を示すとき、受け身の文で by を使う。','The song was written by him.'],
+      ['関係代名詞 who','who は人を表す名詞の後ろに置き、その人について説明する。','I know a boy who plays tennis.'],
+      ['関係代名詞 which・that','which や that は物や動物を表す名詞の後ろで説明を加える。','This is a book that I like.'],
+      ['目的格の関係代名詞','目的語になる関係代名詞は、省略できる場合がある。','The cake (that) she made was good.'],
+      ['間接疑問文','疑問詞の後ろを主語 + 動詞の語順にする。','Tell me what you want.'],
+      ['現在分詞の後置修飾','動詞のing形を使い、名詞を「〜している」と説明する。','the girl singing a song'],
+      ['過去分詞の後置修飾','過去分詞を使い、名詞を「〜された」と説明する。','a picture taken in Kyoto'],
+      ['ask + 人 + to','人に〜するよう頼む表現。','I asked him to help me.'],
+      ['tell + 人 + to','人に〜するよう伝える表現。','She told us to be quiet.'],
+      ['It is ... to','It is + 形容詞 + to不定詞で、行動への評価を表す。','It is important to listen.'],
+      ['too ... to','too + 形容詞 + to不定詞で「〜すぎて…できない」を表す。','The box is too heavy to lift.'],
+      ['形容詞 + enough to','enough to不定詞で「〜するのに十分…だ」を表す。','He is old enough to drive.'],
+      ['so ... that','so + 形容詞/副詞 + that節で、結果を表す。','I was so tired that I slept early.'],
+      ['意見を伝える that節','I think that ... などで、自分の考えや事実を文で伝える。','I think that this plan is useful.']
+    );
+    lessons[3].science.items.push(
+      ['平均の速さ','移動した距離をかかった時間で割ると、平均の速さが求められる。','平均の速さ = 距離 ÷ 時間'],
+      ['速さのグラフ','時間と位置・距離の関係をグラフにすると、運動の変化を読み取れる。','軸と単位を必ず確認する。'],
+      ['加速度','一定時間あたりの速さの変化を加速度という。','速さが大きく変わるほど加速度も大きい。'],
+      ['力の合成','複数の力と同じはたらきをする1つの力を合力という。','同じ向きなら力の大きさを足す。'],
+      ['作用・反作用','物体AがBに力を加えると、BもAに大きさが等しく逆向きの力を加える。','2つの力は別々の物体にはたらく。'],
+      ['仕事','力の向きに物体を動かしたとき、力と移動距離から仕事を求める。','仕事(J)=力(N)×距離(m)'],
+      ['仕事率','単位時間あたりにする仕事を仕事率という。','仕事率(W)=仕事(J)÷時間(s)'],
+      ['エネルギーの移り変わり','電気・光・熱・運動などのエネルギーは、別の形に変わる。','電球では電気が光や熱に変わる。'],
+      ['エネルギー保存','エネルギーは形を変えても、全体の量は保たれる。','摩擦では運動エネルギーの一部が熱になる。'],
+      ['イオン','原子が電子を失ったり受け取ったりして、電気を帯びた粒子をイオンという。','陽イオンと陰イオンがある。'],
+      ['電解質','水に溶けると電流を通す水溶液をつくる物質を電解質という。','食塩水は電流を通す。'],
+      ['電離','電解質が水に溶け、陽イオンと陰イオンに分かれることを電離という。','イオン式で表す練習をする。'],
+      ['電気分解','電解質の水溶液に電流を流し、物質を分解する化学変化。','電極でできる物質を観察する。'],
+      ['化学電池','化学変化によって化学エネルギーを電気エネルギーに変える装置。','異なる金属と電解質水溶液を使う。'],
+      ['遺伝子','遺伝子は、親から子へ伝わる形質に関係する情報を担う。','形質と遺伝の関係を整理する。'],
+      ['細胞分裂','細胞が分裂して数を増やし、生物の成長や体の維持に役立つ。','分裂の前後で染色体を観察する。'],
+      ['生態系','生物と、それを取り巻く環境を合わせて生態系という。','生物どうしと環境の関係を見る。'],
+      ['食物連鎖','生物が食べる・食べられる関係でつながることを食物連鎖という。','生産者・消費者・分解者を区別。'],
+      ['地球の自転と日周運動','地球が西から東へ自転するため、太陽や星は東から西へ動くように見える。','一日の見かけの動きと自転を結ぶ。'],
+      ['月の満ち欠け','月の見える形は、太陽・地球・月の位置関係で変わる。','月自身が光るのではなく太陽光を反射する。']
+    );
+    lessons[3].social.items.push(
+      ['法の支配','国や人々の行動は、権力者の判断だけでなく法に基づいて決める。','憲法は国の権力も制限する。'],
+      ['平等権','人種・性別・信条などによる不合理な差別を受けない権利。','法の下の平等を具体例で考える。'],
+      ['自由権','思想・表現・信教など、国家から不当に干渉されない権利。','自由と責任の関係も考える。'],
+      ['社会権','人間らしい生活を営むため、国に保障を求める権利。','教育を受ける権利や生存権がある。'],
+      ['公共の福祉','権利どうしがぶつかる場合、互いの権利を調整する考え方。','一方の自由だけでなく双方を見る。'],
+      ['国民主権','政治の最終的な決定権が国民にあるという原理。','選挙や国民の代表を通じて政治に参加。'],
+      ['選挙の基本原則','選挙は普通・平等・秘密などの原則に基づいて行われる。','投票の秘密は自由な意思表示を守る。'],
+      ['政党の役割','政党は政策をまとめ、選挙や議会を通じて政治を担う。','複数の政党が政策を競い合う。'],
+      ['国会の役割','国会は法律をつくり、予算や条約などを審議する国の機関。','国会は国権の最高機関とされる。'],
+      ['内閣の役割','内閣は法律や予算に基づいて行政を行う。','内閣総理大臣と国務大臣で構成。'],
+      ['裁判所の役割','裁判所は争いを法律に基づいて解決し、法令の合憲性も判断する。','司法権の独立が大切。'],
+      ['地方自治','住民が地域の政治に参加し、地方公共団体が地域の行政を行う。','首長と議会の役割を整理。'],
+      ['市場と価格','需要と供給の量の関係が、商品の価格に影響する。','需要が増えると価格が上がりやすい。'],
+      ['競争と企業','企業は商品やサービスを提供し、競争を通じて品質や価格を工夫する。','消費者の選択が市場に影響する。'],
+      ['金融機関','銀行などの金融機関は、預金を集めて企業や個人に資金を貸し出す。','利子はお金を借りる費用の一つ。'],
+      ['労働者の権利','働く人には労働条件の基準や団結して交渉する権利が保障されている。','労働三権を整理する。'],
+      ['社会保障','病気・高齢・失業などのリスクを社会全体で支え合うしくみ。','年金・医療・介護などがある。'],
+      ['税の役割','税は公共サービスや社会保障などを支える主な収入源。','負担の公平さについて考える。'],
+      ['国際連合','国際連合は平和と安全、国際協力などを目的とする国際機関。','総会や安全保障理事会などがある。'],
+      ['国際協力と持続可能性','国境を越える課題には、国際機関や各国の協力が必要である。','環境・貧困・教育などを関連づける。']
+    );
+    lessons[1].math.title='数と式・方程式・比例・図形・データ';
+    lessons[1].english.title='文法の基本・疑問文・会話表現';
+    lessons[1].science.title='生物・物質・光と音';
+    lessons[1].social.title='世界地理・地図・古代文明';
+    lessons[2].math.title='式・連立方程式・関数・図形・確率';
+    lessons[2].english.title='過去形・比較・不定詞・接続表現';
+    lessons[2].science.title='化学変化・電気・気象';
+    lessons[2].social.title='日本地理・中世から近代';
+    lessons[3].math.title='平方根・二次方程式・関数・図形・標本調査';
+    lessons[3].english.title='現在完了・受け身・関係代名詞';
+    lessons[3].science.title='運動・エネルギー・化学・生物・天体';
+    lessons[3].social.title='憲法・政治・経済・国際社会';
+    const subjectNames={math:'数学',english:'英語',science:'理科',social:'社会'};let grade=1,subject='math';
+    function render(){const data=lessons[grade][subject];document.getElementById('lesson').innerHTML=`<div class="lesson-head"><div><div class="eyebrow">中${grade} · ${subjectNames[subject]}</div><h3>${data.title}</h3></div><div class="count">要点 ${data.items.length} 個</div></div><dl class="cards">${data.items.map(([term,desc,example])=>`<div class="term"><dt>${term}</dt><dd>${desc}<div class="example">${example}</div></dd></div>`).join('')}</dl><div class="tip">💡 ${data.tip}</div>`;}
+    document.querySelectorAll('[data-grade]').forEach(b=>b.addEventListener('click',()=>{grade=Number(b.dataset.grade);document.querySelectorAll('[data-grade]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render()}));
+    document.querySelectorAll('[data-subject]').forEach(b=>b.addEventListener('click',()=>{subject=b.dataset.subject;document.querySelectorAll('[data-subject]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+    document.getElementById('googleForm').addEventListener('submit',e=>{e.preventDefault();const value=document.getElementById('query').value.trim();if(value)window.open(`https://www.google.com/search?q=${encodeURIComponent(value)}`,'_blank','noopener,noreferrer')});render();
+    const shiaPanel=document.getElementById('servicePanel');const expandButton=document.getElementById('expandShiaTube');const shiaFrame=document.getElementById('youtubeFrame');let wasShiaFullscreen=false;let resetAfterFullscreenExit=false;
+    document.getElementById('pinForm').addEventListener('submit',e=>{e.preventDefault();resetAfterFullscreenExit=false;const ok=document.getElementById('pinInput').value==='6143';const result=document.getElementById('pinResult');result.textContent=ok?'認証成功':'暗証番号が違います。';result.style.color=ok?'var(--green)':'#bd4166';shiaPanel.hidden=!ok;shiaFrame.src=ok?'https://script.google.com/macros/s/AKfycbwfZV4KG14MehWV7wWpX8nro5cZ5hpHJF7BU9zhHodMaIzLuZypyAunHJBK6oDyOtqM/exec':'about:blank';});
+    expandButton.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(shiaPanel.requestFullscreen)await shiaPanel.requestFullscreen();else if(shiaPanel.webkitRequestFullscreen)shiaPanel.webkitRequestFullscreen();}catch{}});
+    document.addEventListener('fullscreenchange',()=>{const isShiaFullscreen=document.fullscreenElement===shiaPanel;expandButton.textContent=isShiaFullscreen?'縮小':'拡大';if(wasShiaFullscreen&&!isShiaFullscreen)resetAfterFullscreenExit=true;wasShiaFullscreen=isShiaFullscreen;});
+    document.addEventListener('keydown',e=>{if(resetAfterFullscreenExit&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();resetAfterFullscreenExit=false;document.getElementById('pinInput').value='';const result=document.getElementById('pinResult');result.textContent='';result.style.color='';shiaPanel.hidden=true;shiaFrame.src='about:blank';return;}if(e.shiftKey&&e.key==='Enter'){const target=e.target;if(target instanceof HTMLElement&&(/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)||target.isContentEditable))return;e.preventDefault();if(document.fullscreenElement===shiaPanel){document.exitFullscreen().catch(()=>{});}else if(!document.fullscreenElement){try{const result=shiaPanel.requestFullscreen?shiaPanel.requestFullscreen():shiaPanel.webkitRequestFullscreen?.();if(result?.catch)result.catch(()=>{});}catch{}}}});
+  </script>
+</body>
+</html>
